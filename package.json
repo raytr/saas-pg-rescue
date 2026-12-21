@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Sample Project: SaaS Prototype Rescue & PostgreSQL Tuning Benchmark (Before vs. After)",
+  "description": "SaaS Prototype Rescue & PostgreSQL Tuning Benchmark (Before vs. After)",
   "scripts": {
     "db:schema": "node src/db/apply-schema.mjs",
     "db:seed": "node src/db/seed.mjs",

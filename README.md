@@ -1,4 +1,4 @@
-# SaaS Prototype Rescue & PostgreSQL Benchmark *(Sample Project)*
+# SaaS Prototype Rescue & PostgreSQL Benchmark
 
 ![SaaS Prototype Rescue & PostgreSQL Benchmark Cover](docs/slide-1-cover.png)
 

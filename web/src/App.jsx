@@ -46,7 +46,7 @@ export default function App() {
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <span className="pill pill-ok">0% Error Rate</span>
-          <span className="pill pill-sample">SAMPLE PROJECT</span>
+          <span className="pill pill-sample">POSTGRESQL 18</span>
         </div>
       </div>
 
