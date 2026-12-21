@@ -1,0 +1,125 @@
+{
+  "measuredAt": "2026-12-21T03:16:33.318Z",
+  "environment": {
+    "postgresVersion": "PostgreSQL 18.4 (Homebrew)",
+    "dataset": {
+      "invoices": 250000,
+      "usageEvents": 300000,
+      "auditLogs": 50000,
+      "staleAuditLogs90d": 31200,
+      "dbSize": "88 MB"
+    },
+    "note": "Measured live on local PostgreSQL 18.4 with an in-memory Redis-compatible TTL cache (swap with Redis via docker-compose.yml)."
+  },
+  "queries": [
+    {
+      "id": "revenue_90d",
+      "label": "90-Day Revenue Rollup (Workspace #1)",
+      "before": {
+        "executionTimeMs": 8.85,
+        "scanType": "Seq Scan",
+        "sharedHitBlocks": 4823,
+        "sharedReadBlocks": 0,
+        "explainLine": "Seq Scan — 8.85 ms (hit=4823, read=0)"
+      },
+      "after": {
+        "executionTimeMs": 4.23,
+        "scanType": "Bitmap Index Scan",
+        "sharedHitBlocks": 1946,
+        "sharedReadBlocks": 0,
+        "explainLine": "Bitmap Index Scan — 4.23 ms (hit=1946, read=0)"
+      },
+      "speedupX": 2.1,
+      "reductionPct": 52.2
+    },
+    {
+      "id": "overdue_queue",
+      "label": "Overdue & Pending Action Queue (Partial Index)",
+      "before": {
+        "executionTimeMs": 8.31,
+        "scanType": "Seq Scan",
+        "sharedHitBlocks": 4883,
+        "sharedReadBlocks": 0,
+        "explainLine": "Seq Scan — 8.31 ms (hit=4883, read=0)"
+      },
+      "after": {
+        "executionTimeMs": 0.01,
+        "scanType": "Index Scan",
+        "sharedHitBlocks": 28,
+        "sharedReadBlocks": 0,
+        "explainLine": "Index Scan — 0.01 ms (hit=28, read=0)"
+      },
+      "speedupX": 831,
+      "reductionPct": 99.9
+    },
+    {
+      "id": "pagination_deep",
+      "label": "Deep Pagination (OFFSET 50,000 → Cursor)",
+      "before": {
+        "executionTimeMs": 19,
+        "scanType": "Seq Scan",
+        "sharedHitBlocks": 4897,
+        "sharedReadBlocks": 0,
+        "explainLine": "Seq Scan — 19.00 ms (hit=4897, read=0)"
+      },
+      "after": {
+        "executionTimeMs": 0.01,
+        "scanType": "Index Scan",
+        "sharedHitBlocks": 28,
+        "sharedReadBlocks": 0,
+        "explainLine": "Index Scan — 0.01 ms (hit=28, read=0)"
+      },
+      "speedupX": 1900,
+      "reductionPct": 99.9
+    },
+    {
+      "id": "usage_30d",
+      "label": "30-Day API Usage & Error Rate Rollup",
+      "before": {
+        "executionTimeMs": 8.78,
+        "scanType": "Seq Scan",
+        "sharedHitBlocks": 3226,
+        "sharedReadBlocks": 0,
+        "explainLine": "Seq Scan — 8.78 ms (hit=3226, read=0)"
+      },
+      "after": {
+        "executionTimeMs": 2.16,
+        "scanType": "Bitmap Index Scan",
+        "sharedHitBlocks": 2287,
+        "sharedReadBlocks": 0,
+        "explainLine": "Bitmap Index Scan — 2.16 ms (hit=2287, read=0)"
+      },
+      "speedupX": 4.1,
+      "reductionPct": 75.4
+    }
+  ],
+  "httpLoadTest": {
+    "beforeLegacyDashboard": {
+      "totalRequests": 150,
+      "concurrency": 15,
+      "rps": 65.8,
+      "p50Ms": 209.77,
+      "p95Ms": 366.55,
+      "p99Ms": 423.03,
+      "errorRatePct": 0
+    },
+    "afterIndexedCursorApi": {
+      "totalRequests": 150,
+      "concurrency": 15,
+      "rps": 3537.8,
+      "p50Ms": 3.85,
+      "p95Ms": 6.57,
+      "p99Ms": 10.74,
+      "errorRatePct": 0
+    },
+    "afterCachedDashboard": {
+      "totalRequests": 150,
+      "concurrency": 15,
+      "rps": 3672.9,
+      "p50Ms": 2.03,
+      "p95Ms": 20.1,
+      "p99Ms": 25.25,
+      "errorRatePct": 0
+    }
+  }
+}
